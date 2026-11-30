@@ -5,12 +5,10 @@ from typing import TYPE_CHECKING, Literal
 
 from prettytable import PrettyTable
 
-import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle
-
 if TYPE_CHECKING:
     from Pynite.Quad3D import Quad3D
     from Pynite.Plate3D import Plate3D
+    import matplotlib.axes
     import matplotlib.figure
 
 
@@ -715,6 +713,8 @@ class ShearWall:
         returned for saving or further customization.
         """
         
+        from matplotlib import pyplot as plt
+
         fig, ax = plt.subplots()
 
         ax.patch.set_facecolor((0.8, 0.8, 0.8))
@@ -739,6 +739,8 @@ class ShearWall:
         returned for saving or further customization.
         """
         
+        from matplotlib import pyplot as plt
+
         fig, ax = plt.subplots()
 
         ax.patch.set_facecolor((0.8, 0.8, 0.8))
@@ -766,6 +768,8 @@ class ShearWall:
     def _add_rectangle(self, ax: matplotlib.axes.Axes, x: float, y: float, w: float, h: float, name: str, color: str = 'white') -> None:
         """Adds a rectangle to the pyplot
         """
+
+        from matplotlib.patches import Rectangle
 
         # create rectangle
         rect = Rectangle((x, y), w, h, linewidth=1, edgecolor='r', facecolor=color)
